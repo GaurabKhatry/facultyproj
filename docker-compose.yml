@@ -1,0 +1,16 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: dbms_proj_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: dbms_proj
+      POSTGRES_USER: dbms_user
+      POSTGRES_PASSWORD: dbms_pass
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_data:
